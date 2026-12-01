@@ -61,6 +61,15 @@ h2{font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacin
 .ep h3{margin:0 0 4px;font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:800}
 .ep .stage{font-size:14px;font-weight:700;margin:0 0 6px;color:var(--pinkink);opacity:.75}
 .ep p{margin:0;font-size:16px}
+.future{border-top:2px solid var(--rule)}
+.future .sub{margin:0 0 24px;max-width:60ch}
+.qs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(20px,3vw,40px)}
+.qs li{border-top:2px solid var(--rule);padding:16px 0 20px}
+.qs b{display:block;font-size:20px;font-weight:800;letter-spacing:-.01em;margin-bottom:4px}
+.qs span{color:var(--soft);font-size:16px}
+@media(max-width:900px){.qs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.qs{grid-template-columns:minmax(0,1fr)}}
+
 .who .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--rule)}
 .who article{padding:clamp(20px,2.6vw,32px);border-right:2px solid var(--rule)}
 .who article:last-child{border-right:0}
@@ -123,12 +132,12 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
   <div class="wrap">
     <div class="copy">
       <h1>Until It's Medicine</h1>
-      <p class="lede">A podcast about how medical discoveries become treatments, and everything that stands in between.</p>
+      <p class="lede">Every medicine was once just an idea. This podcast follows how discoveries become treatments, and everything that stands in between.</p>
       <span class="status"><i></i>Season one in production</span>
       <div class="label">
         <div><b>Format</b>45-minute recorded conversations</div>
         <div><b>For</b>Curious patients, researchers and founders</div>
-        <div><b>Starting with</b>Imatinib and CML</div>
+        <div><b>Season one</b>Personalized medicine</div>
       </div>
     </div>
     <div class="mark" role="img" aria-label="Logo: a capsule whose left half is an open molecule and whose right half is filled in as medicine">
@@ -166,7 +175,8 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
     <div>
       <h2>Discovery is the start. Getting a drug to patients is everything after.</h2>
       <p>A breakthrough in the lab becomes medicine only after it survives a long chain of decisions: which target to pursue, which experiment justifies going on, how to prove it works, how to make it reliably, who pays for it, and how it reaches the people who need it.</p>
-      <p>Each episode follows one concrete case with the person who lived it. The season begins with imatinib, the drug that turned chronic myeloid leukemia from a fatal diagnosis into a manageable condition, then follows personalized medicine through each stage of that chain.</p>
+      <p>That chain is behind every medicine, and it breaks in a different place each time. Each episode follows one concrete case with the person who lived it, and each season takes on a different corner of medicine.</p>
+      <p>Season one opens with imatinib, the drug that turned chronic myeloid leukemia from a fatal diagnosis into a daily pill. It is the clearest example of the whole chain working, and the starting point for asking why it so often doesn't.</p>
     </div>
     <aside class="q" aria-label="The question every guest is asked">
       <p>"What important problem in this process is nobody taking enough responsibility for solving?"</p>
@@ -178,8 +188,23 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
 <section class="route band" id="season">
   <div class="wrap">
     <h2>Season one: across the valley</h2>
-    <p class="sub">Ten conversations that follow a treatment from the first experiment to the pharmacy counter. Topics are planned; guests are being invited.</p>
+    <p class="sub">Ten conversations that follow personalized medicine from the first experiment to the pharmacy counter. Topics are planned; guests are being invited.</p>
     <ol class="eps" id="eps"></ol>
+  </div>
+</section>
+
+<section class="future band" id="next" aria-label="Where the show goes">
+  <div class="wrap">
+    <h2>Where the show goes next</h2>
+    <p class="sub">Later seasons take the same questions to other corners of medicine. A few we want to follow:</p>
+    <ul class="qs">
+      <li><b>Vaccines</b><span>Why some vaccines take decades and others arrive in under a year.</span></li>
+      <li><b>Antibiotics</b><span>Why almost no one develops new antibiotics, even as resistance grows.</span></li>
+      <li><b>Gene therapy</b><span>What it took to deliver the first cures, and why they cost what they do.</span></li>
+      <li><b>Old drugs, new uses</b><span>How cheap, off-patent medicines find second lives, and who pays to prove it.</span></li>
+      <li><b>The brain</b><span>Why psychiatric and neurological drugs are so hard to make work.</span></li>
+      <li><b>Devices and diagnostics</b><span>How a test or an implant becomes standard care.</span></li>
+    </ul>
   </div>
 </section>
 
