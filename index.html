@@ -66,7 +66,9 @@ h2{font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacin
 .who article:last-child{border-right:0}
 .who h3{font-size:22px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
 .who p{margin:0;color:var(--soft)}
-.host .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.host .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,5vw,72px);align-items:center}
+.portrait{display:block;width:100%;aspect-ratio:1/1;object-fit:cover;border:2px solid var(--rule);background:var(--em)}
+.host .facts{margin-top:22px}
 .host .facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
 .host .facts li{padding:14px 0;border-bottom:2px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 .host .facts b{font-weight:700}
@@ -86,7 +88,7 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
 .mark .liquid{transform-origin:50% 50%;transform-box:fill-box;animation:fill 1.6s cubic-bezier(.2,.7,.2,1) both .2s}
 @media(prefers-reduced-motion:reduce){.mark .liquid{animation:none}}
 @media(max-width:900px){.who .wrap{grid-template-columns:minmax(0,1fr)}.who article{border-right:0;border-bottom:2px solid var(--rule)}.who article:last-child{border-bottom:0}}
-@media(max-width:760px){.eps{grid-template-columns:minmax(0,1fr)}.intro .wrap,.host .wrap,.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.eps{grid-template-columns:minmax(0,1fr)}.intro .wrap,.host .wrap,.cta .wrap{grid-template-columns:minmax(0,1fr)}.portrait{max-width:320px}}
 @media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mark{justify-self:center;max-width:300px;order:2}.hero .copy{order:1}.label{grid-template-columns:minmax(0,1fr);gap:10px;order:3}nav ul{font-size:14px;gap:4px 16px}}
 </style>
 </head>
@@ -191,18 +193,17 @@ footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;
 
 <section class="host band" id="host">
   <div class="wrap">
+    <img class="portrait" src="assets/raffi.jpg" alt="Raffi Holzer" width="420" height="420">
     <div>
       <h2>Your host</h2>
+      <p>I'm a technology founder with a background in bioengineering, and I live with chronic myeloid leukemia. The drug I depend on exists because a handful of people made a long series of hard calls, any of which could have gone the other way.</p>
+      <p>This show is my attempt to understand those calls: what made them possible, which parts could be repeated, and what still stops good science from reaching patients. I ask the questions a curious patient and a builder would both want answered.</p>
       <ul class="facts">
         <li><b>Raffi Holzer</b><span>Host</span></li>
         <li><b>Background</b><span>Bioengineering</span></li>
         <li><b>Work</b><span>Technology founder</span></li>
         <li><b>Why this show</b><span>Living with CML</span></li>
       </ul>
-    </div>
-    <div>
-      <p>I'm a technology founder with a background in bioengineering, and I live with chronic myeloid leukemia. The drug I depend on exists because a handful of people made a long series of hard calls, any of which could have gone the other way.</p>
-      <p>This show is my attempt to understand those calls: what made them possible, which parts could be repeated, and what still stops good science from reaching patients. I ask the questions a curious patient and a builder would both want answered.</p>
     </div>
   </div>
 </section>
