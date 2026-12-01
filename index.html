@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Until It's Medicine</title>
+<meta name="description" content="A podcast about how medical discoveries become treatments, and everything that stands in between.">
+<link rel="icon" type="image/svg+xml" href="/assets/logo.svg">
+<meta property="og:title" content="Until It's Medicine">
+<meta property="og:description" content="A podcast about how medical discoveries become treatments.">
+<meta property="og:image" content="https://untilitsmedicine.com/assets/cover.png">
+<meta property="og:url" content="https://untilitsmedicine.com/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion, but serious: a patient's investigation, calm and exact
+   IDEA a medicine box and its label: flat colour blocks, bold grotesk, a route printed like dosing steps
+   PICTURE the logo mark drawn large: a capsule whose left half is still an open molecule, right half finished medicine
+   COLOUR white ground, emerald #00a86b dominant field, pale pink #ffd6e0 support, black ink; night #04140d
+   TYPE Schibsted Grotesk 800 for display, Schibsted Grotesk 400/500 for text
+   LAYOUT laptop: emerald hero block with title left and the large mark right inside it, pink route band below; phone: title, mark, route stacked */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#04140d);--ink:light-dark(#0b0b0b,#eef6f1);--soft:light-dark(#4a4f4c,#a9bdb2);--em:light-dark(#00a86b,#00a86b);--emd:light-dark(#007a4e,#0d5c3e);--pink:light-dark(#ffd6e0,#3a1f27);--pinkink:light-dark(#0b0b0b,#ffd6e0);--rule:light-dark(#0b0b0b,#2f4a3d);--card:light-dark(#ffffff,#082319)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Schibsted Grotesk",system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:14px max(5vw,16px);background:var(--bg);border-bottom:2px solid var(--rule);position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.brand svg{width:34px;height:34px;flex:none}
+nav ul{display:flex;flex-wrap:wrap;gap:6px 20px;list-style:none;margin:0;padding:0;font-size:15px;font-weight:500}
+nav ul a{text-decoration:none;padding:10px 0;display:inline-block}
+nav ul a:hover,nav ul a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.hero{background:var(--em);color:#04140d}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-weight:800;font-size:clamp(46px,7.4vw,96px);line-height:.98;letter-spacing:-.03em;margin:0 0 20px;text-wrap:balance}
+.hero p.lede{font-size:clamp(19px,2vw,23px);line-height:1.4;max-width:30ch;margin:0 0 28px;font-weight:500}
+.status{display:inline-flex;align-items:center;gap:10px;background:#04140d;color:#ffd6e0;padding:12px 18px;font-weight:700;font-size:15px}
+.status i{width:10px;height:10px;border-radius:50%;background:#ffd6e0;display:block}
+.mark{aspect-ratio:1/1;width:100%;max-width:520px;justify-self:end}
+.mark svg{width:100%;height:100%;display:block}
+.label{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid #04140d;margin-top:clamp(28px,4vw,48px);padding-top:16px;gap:16px;font-size:15px}
+.label b{display:block;font-size:13px;font-weight:700;opacity:.8}
+.intro .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
+h2{font-weight:800;font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0 0 18px;text-wrap:balance}
+.intro p{margin:0 0 14px;max-width:62ch}
+.q{background:var(--pink);color:var(--pinkink);padding:clamp(22px,3vw,36px);align-self:start}
+.q p{font-size:clamp(22px,2.4vw,28px);line-height:1.25;font-weight:700;margin:0 0 12px;letter-spacing:-.01em}
+.q small{font-size:15px;display:block}
+.route{background:var(--pink);color:var(--pinkink)}
+.route h2{margin-bottom:6px}
+.route .sub{margin:0 0 28px;max-width:60ch}
+.eps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 clamp(24px,4vw,56px)}
+.ep{display:grid;grid-template-columns:56px minmax(0,1fr);gap:16px;padding:18px 0;border-top:2px solid currentColor}
+.dot{width:44px;height:44px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-weight:800;font-size:17px}
+.ep.first .dot{background:var(--em);border-color:var(--em);color:#04140d}
+.ep h3{margin:0 0 4px;font-size:20px;line-height:1.2;letter-spacing:-.01em;font-weight:800}
+.ep .stage{font-size:14px;font-weight:700;margin:0 0 6px;color:var(--pinkink);opacity:.75}
+.ep p{margin:0;font-size:16px}
+.who .wrap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border:2px solid var(--rule)}
+.who article{padding:clamp(20px,2.6vw,32px);border-right:2px solid var(--rule)}
+.who article:last-child{border-right:0}
+.who h3{font-size:22px;margin:0 0 8px;font-weight:800;letter-spacing:-.01em}
+.who p{margin:0;color:var(--soft)}
+.host .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px);align-items:start}
+.host .facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--rule)}
+.host .facts li{padding:14px 0;border-bottom:2px solid var(--rule);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.host .facts b{font-weight:700}
+.host p{margin:0 0 14px;max-width:62ch}
+.cta{background:#04140d;color:#eef6f1}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.cta h2{color:#eef6f1}
+.cta p{margin:0;max-width:52ch;color:#cfe3d8}
+.contact{background:var(--em);color:#04140d;padding:clamp(20px,3vw,32px)}
+.contact b{display:block;font-size:14px;margin-bottom:4px}
+.contact .addr{font-size:clamp(19px,2.2vw,24px);font-weight:800;overflow-wrap:anywhere;margin-bottom:16px}
+.btn{font:inherit;font-weight:700;font-size:16px;min-height:44px;padding:10px 18px;border:2px solid #04140d;background:#04140d;color:#ffd6e0;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;margin:0 10px 10px 0}
+.btn.alt{background:transparent;color:#04140d}
+.btn:focus-visible,nav a:focus-visible{outline:3px solid #ffd6e0;outline-offset:2px}
+footer{padding:22px max(5vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;border-top:2px solid var(--rule)}
+@keyframes fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.mark .liquid{transform-origin:50% 50%;transform-box:fill-box;animation:fill 1.6s cubic-bezier(.2,.7,.2,1) both .2s}
+@media(prefers-reduced-motion:reduce){.mark .liquid{animation:none}}
+@media(max-width:900px){.who .wrap{grid-template-columns:minmax(0,1fr)}.who article{border-right:0;border-bottom:2px solid var(--rule)}.who article:last-child{border-bottom:0}}
+@media(max-width:760px){.eps{grid-template-columns:minmax(0,1fr)}.intro .wrap,.host .wrap,.cta .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.mark{justify-self:center;max-width:300px;order:2}.hero .copy{order:1}.label{grid-template-columns:minmax(0,1fr);gap:10px;order:3}nav ul{font-size:14px;gap:4px 16px}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="logo" viewBox="0 0 100 100">
+      <g transform="rotate(-40 50 50)">
+        <rect x="12" y="34" width="76" height="32" rx="16" fill="none" stroke="currentColor" stroke-width="5"/>
+        <path d="M50 36.5 H72 A13.5 13.5 0 0 1 72 63.5 H50 Z" fill="currentColor"/>
+        <g fill="none" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round">
+          <path d="M23 50 l5 -8.6 h10 l5 8.6 l-5 8.6 h-10 z"/>
+        </g>
+        <circle cx="23" cy="50" r="2.6" fill="currentColor"/>
+        <circle cx="43" cy="50" r="2.6" fill="currentColor"/>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+
+<nav aria-label="Main">
+  <a class="brand" href="#top"><svg aria-hidden="true"><use href="#logo"/></svg>Until It's Medicine</a>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#season">Season one</a></li>
+    <li><a href="#host">Host</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<header class="hero band" id="top">
+  <div class="wrap">
+    <div class="copy">
+      <h1>Until It's Medicine</h1>
+      <p class="lede">A podcast about how medical discoveries become treatments, and everything that stands in between.</p>
+      <span class="status"><i></i>Season one in production</span>
+      <div class="label">
+        <div><b>Format</b>45-minute recorded conversations</div>
+        <div><b>For</b>Curious patients, researchers and founders</div>
+        <div><b>Starting with</b>Imatinib and CML</div>
+      </div>
+    </div>
+    <div class="mark" role="img" aria-label="Logo: a capsule whose left half is an open molecule and whose right half is filled in as medicine">
+      <svg viewBox="0 0 400 400">
+        <defs>
+          <clipPath id="cap"><rect x="40" y="134" width="320" height="132" rx="66"/></clipPath>
+        </defs>
+        <g transform="rotate(-40 200 200)">
+          <rect x="40" y="134" width="320" height="132" rx="66" fill="#ffd6e0"/>
+          <g clip-path="url(#cap)">
+            <rect class="liquid" x="200" y="134" width="160" height="132" fill="#04140d"/>
+            <rect x="200" y="134" width="160" height="30" fill="#ffffff" opacity=".12"/>
+            <g stroke="#04140d" stroke-width="7" fill="none" stroke-linejoin="round" stroke-linecap="round">
+              <path d="M78 200 l20 -34.6 h40 l20 34.6 l-20 34.6 h-40 z"/>
+              <path d="M158 200 h42"/>
+              <path d="M98 165.4 l-12 -22"/>
+            </g>
+            <g fill="#04140d">
+              <circle cx="78" cy="200" r="10"/>
+              <circle cx="158" cy="200" r="10"/>
+              <circle cx="138" cy="234.6" r="7"/>
+              <circle cx="98" cy="165.4" r="7"/>
+            </g>
+          </g>
+          <rect x="40" y="134" width="320" height="132" rx="66" fill="none" stroke="#04140d" stroke-width="10"/>
+          <path d="M200 134 v132" stroke="#04140d" stroke-width="6"/>
+        </g>
+      </svg>
+    </div>
+  </div>
+</header>
+
+<section class="intro band" id="about">
+  <div class="wrap">
+    <div>
+      <h2>Discovery is the start. Getting a drug to patients is everything after.</h2>
+      <p>A breakthrough in the lab becomes medicine only after it survives a long chain of decisions: which target to pursue, which experiment justifies going on, how to prove it works, how to make it reliably, who pays for it, and how it reaches the people who need it.</p>
+      <p>Each episode follows one concrete case with the person who lived it. The season begins with imatinib, the drug that turned chronic myeloid leukemia from a fatal diagnosis into a manageable condition, then follows personalized medicine through each stage of that chain.</p>
+    </div>
+    <aside class="q" aria-label="The question every guest is asked">
+      <p>"What important problem in this process is nobody taking enough responsibility for solving?"</p>
+      <small>Every conversation ends with the same question.</small>
+    </aside>
+  </div>
+</section>
+
+<section class="route band" id="season">
+  <div class="wrap">
+    <h2>Season one: across the valley</h2>
+    <p class="sub">Ten conversations that follow a treatment from the first experiment to the pharmacy counter. Topics are planned; guests are being invited.</p>
+    <ol class="eps" id="eps"></ol>
+  </div>
+</section>
+
+<section class="who band" aria-label="Who it's for">
+  <div class="wrap">
+    <article><h3>Patients</h3><p>For people who want to understand the science behind their own treatment, and why some promising ones take so long to arrive.</p></article>
+    <article><h3>Researchers</h3><p>For scientists who want to see what happens to a discovery after the paper, and where good work stalls.</p></article>
+    <article><h3>Founders</h3><p>For builders looking for the unsolved problems between the lab and the clinic, told by the people closest to them.</p></article>
+  </div>
+</section>
+
+<section class="host band" id="host">
+  <div class="wrap">
+    <div>
+      <h2>Your host</h2>
+      <ul class="facts">
+        <li><b>Raffi Holzer</b><span>Host</span></li>
+        <li><b>Background</b><span>Bioengineering</span></li>
+        <li><b>Work</b><span>Technology founder</span></li>
+        <li><b>Why this show</b><span>Living with CML</span></li>
+      </ul>
+    </div>
+    <div>
+      <p>I'm a technology founder with a background in bioengineering, and I live with chronic myeloid leukemia. The drug I depend on exists because a handful of people made a long series of hard calls, any of which could have gone the other way.</p>
+      <p>This show is my attempt to understand those calls: what made them possible, which parts could be repeated, and what still stops good science from reaching patients. I ask the questions a curious patient and a builder would both want answered.</p>
+    </div>
+  </div>
+</section>
+
+<section class="cta band" id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Be part of season one</h2>
+      <p>If you helped move a discovery toward patients, as a scientist, clinician, regulator, manufacturer, investor or patient advocate, I'd like to hear your story. Guests receive a focused outline before recording.</p>
+    </div>
+    <div class="contact">
+      <b>Email</b>
+      <div class="addr" id="addr">raffiholzer@gmail.com</div>
+      <a class="btn" href="mailto:raffiholzer@gmail.com?subject=Until%20It's%20Medicine">Send an email</a>
+      <button class="btn alt" type="button" id="copy">Copy address</button>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Until It's Medicine · How discoveries become treatments</span>
+  <span>© 2026 Raffi Holzer</span>
+</footer>
+
+<script>
+{
+  const eps = [
+    ["Discovery","The drug that changed my future","How imatinib went from a molecular target to the first patients, and what nearly stopped it."],
+    ["Diagnosis","We can read the cancer. Why can't we always treat it?","Walking through a tumor sequencing report: what is actionable, what is uncertain, and why."],
+    ["Design","Teaching the immune system to recognize one person's cancer","Following a single target through a personalized neoantigen vaccine."],
+    ["Design","Building a drug for a single child","Reconstructing an individualized antisense medicine, from diagnosis to dosing."],
+    ["Evidence","How do you prove a personalized treatment works?","What a study can establish when every patient gets something different."],
+    ["Regulation","What must regulators evaluate every time?","Which uncertainties carry over when only the therapeutic sequence changes."],
+    ["Manufacturing","The factory is part of the medicine","Following a patient's cells from collection to infusion, failed batches included."],
+    ["Financing","Why promising medicines don't get funded","The milestones investors need, and the treatments the system struggles to support."],
+    ["Access","Approved is not the same as accessible","Coverage, cost and what happens after a therapy exists."],
+    ["Systems","Can individualized medicine become a system?","What it would take to move from exceptional cases to dependable infrastructure."]
+  ];
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  document.getElementById("eps").innerHTML = eps.map((e, i) =>
+    `<li class="ep${i === 0 ? " first" : ""}"><span class="dot">${i + 1}</span><div><p class="stage">${esc(e[0])}</p><h3>${esc(e[1])}</h3><p>${esc(e[2])}</p></div></li>`
+  ).join("");
+  const btn = document.getElementById("copy");
+  btn.addEventListener("click", async () => {
+    try {
+      await navigator.clipboard.writeText(document.getElementById("addr").textContent.trim());
+      btn.textContent = "Copied";
+    } catch (e) {
+      btn.textContent = "Select the address above";
+    }
+    setTimeout(() => { btn.textContent = "Copy address"; }, 2200);
+  });
+}
+</script>
+</body>
+</html>
